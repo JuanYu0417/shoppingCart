@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,6 +54,15 @@ fun ShoppingCartScreen() {
         Text(
             text = "Subtotal: %.2f €".format(subtotal)
         )
+
+        Button(
+            onClick = {
+                coffeeCount = 0
+                milkCount = 0
+            }
+        ) {
+            Text("Clear Cart")
+        }
 
     }
 }
