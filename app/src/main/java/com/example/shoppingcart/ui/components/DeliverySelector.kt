@@ -12,14 +12,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 
 @Composable
-fun DeliverySelector(onDeliveryPriceChange: (Double) -> Unit) {
+fun DeliverySelector(
+    selectedDelivery: String,
+    onDeliveryChange: (String) -> Unit
+) {
 
     var expanded by remember {
         mutableStateOf(false)
-    }
-
-    var selectedDelivery by remember {
-        mutableStateOf("Pickup")
     }
 
     val deliveryOptions = listOf(
@@ -54,16 +53,9 @@ fun DeliverySelector(onDeliveryPriceChange: (Double) -> Unit) {
                         Text(option)
                     },
                     onClick = {
-                        selectedDelivery = option
+                        onDeliveryChange(option)
                         expanded = false
-                        val price = when (option) {
-                            "Pickup" -> 0.00
-                            "Standard Delivery" -> 4.90
-                            "Express Delivery" -> 9.90
-                            else -> 0.00
-                        }
 
-                        onDeliveryPriceChange(price)
                     }
                 )
             }

@@ -26,14 +26,13 @@ fun ShoppingCartScreen(
     coffeeCount: Int,
     milkCount: Int,
     totalPrice: Double,
-    onTotalPriceChange: (Double) -> Unit,
+    deliveryMethod: String,
+    deliveryPrice: Double,
+    onDeliveryChange: (String) -> Unit,
+    onCalculateTotal: () -> Unit,
     onCoffeeCountChange: (Int) -> Unit,
     onMilkCountChange: (Int) -> Unit,
     ) {
-
-    var deliveryPrice by rememberSaveable {
-        mutableDoubleStateOf(0.00)
-    }
 
     val subtotal = coffeeCount * 5.00 + milkCount * 1.50
 
@@ -68,9 +67,8 @@ fun ShoppingCartScreen(
         }
 
         DeliverySelector(
-            onDeliveryPriceChange = { price ->
-                deliveryPrice = price
-            }
+            selectedDelivery = deliveryMethod,
+            onDeliveryChange = onDeliveryChange
         )
         Text(
             text = "Delivery Price: %.2f €".format(deliveryPrice)
@@ -80,7 +78,7 @@ fun ShoppingCartScreen(
             subtotal = subtotal,
             deliveryPrice = deliveryPrice,
             onTotalCalculated = { total ->
-                onTotalPriceChange(total)
+                onCalculateTotal()
             }
         )
         Text(
