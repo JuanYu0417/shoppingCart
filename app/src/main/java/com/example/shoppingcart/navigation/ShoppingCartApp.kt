@@ -31,6 +31,11 @@ fun ShoppingCartApp() {
                 navController = navController,
                 coffeeCount = uiState.coffeeCount,
                 milkCount = uiState.milkCount,
+                // Backend data
+                products = uiState.products,
+                isLoading = uiState.isLoading,
+                errorMessage = uiState.errorMessage,
+                onLoadProducts = { cartViewModel.loadProducts() },
                 onCoffeeCountChange = { cartViewModel.updateCoffeeCount(it) },
                 onMilkCountChange = { cartViewModel.updateMilkCount(it) },
                 totalPrice = uiState.totalPrice,

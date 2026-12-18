@@ -4,8 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.viewModelScope
+import com.example.shoppingcart.model.ProductModel
+import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 
 class ShoppingCartViewModel : ViewModel() {
+    private val productModel = ProductModel()
 
     var uiState by mutableStateOf(CartUiState())
         private set
@@ -49,4 +54,40 @@ class ShoppingCartViewModel : ViewModel() {
             milkCount = 0
         )
     }
+
+    fun loadProducts() {
+
+        if (uiState.isLoading) return
+
+        viewModelScope.launch {
+
+            uiState = uiState.copy(
+                isLoading = true,
+                errorMessage = null
+            )
+
+            try {
+                val products = productModel.getProducts()
+
+                uiState = uiState.copy(
+                    products = products
+                )
+
+            } catch (e: CancellationException) {
+                throw e
+
+            } catch (e: Exception) {
+                uiState = uiState.copy(
+                    errorMessage = e.message ?: "Failed to load products"
+                )
+
+            } finally {
+                uiState = uiState.copy(
+                    isLoading = false
+                )
+            }
+        }
+    }
+
+
 }
