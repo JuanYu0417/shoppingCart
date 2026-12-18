@@ -6,6 +6,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.shoppingcart.ui.components.CoffeeItem
@@ -13,6 +17,14 @@ import com.example.shoppingcart.ui.components.MilkItem
 
 @Composable
 fun ShoppingCartScreen() {
+    var coffeeCount by remember {
+        mutableIntStateOf(0)
+    }
+
+    var milkCount by remember {
+        mutableIntStateOf(0)
+    }
+
 
     Column(
         modifier = Modifier
@@ -23,9 +35,18 @@ fun ShoppingCartScreen() {
 
         Text("Shopping Cart")
 
-        CoffeeItem()
+        CoffeeItem(
+            coffeeCount = coffeeCount,
+            onCoffeeCountChange = { newCount ->
+                coffeeCount = newCount
+            } )
 
-        MilkItem()
+        MilkItem(
+            milkCount = milkCount,
+            onMilkCountChange = { newCount ->
+                milkCount = newCount
+            }
+        )
 
     }
 }

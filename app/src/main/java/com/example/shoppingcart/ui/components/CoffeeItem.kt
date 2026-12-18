@@ -14,11 +14,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun CoffeeItem() {
-
-    var coffeeCount by remember {
-        mutableIntStateOf(0)
-    }
+fun CoffeeItem(
+    coffeeCount:Int,
+    onCoffeeCountChange: (Int) -> Unit
+) {
 
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -34,7 +33,7 @@ fun CoffeeItem() {
             Button(
                 onClick = {
                     if (coffeeCount > 0) {
-                        coffeeCount--
+                        onCoffeeCountChange( coffeeCount-1)
                     }
                 }
             ) {
@@ -45,7 +44,7 @@ fun CoffeeItem() {
 
             Button(
                 onClick = {
-                    coffeeCount++
+                    onCoffeeCountChange( coffeeCount+1)
                 }
             ) {
                 Text("+")

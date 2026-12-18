@@ -14,11 +14,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun MilkItem() {
-
-    var milkCount by remember {
-        mutableIntStateOf(0)
-    }
+fun MilkItem(
+    milkCount: Int,
+    onMilkCountChange: (Int) -> Unit
+) {
 
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -34,7 +33,7 @@ fun MilkItem() {
             Button(
                 onClick = {
                     if (milkCount > 0) {
-                        milkCount--
+                        onMilkCountChange( milkCount-1)
                     }
                 }
             ) {
@@ -45,7 +44,7 @@ fun MilkItem() {
 
             Button(
                 onClick = {
-                    milkCount++
+                    onMilkCountChange (milkCount+1)
                 }
             ) {
                 Text("+")
