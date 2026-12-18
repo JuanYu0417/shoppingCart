@@ -1,0 +1,22 @@
+package com.example.shoppingcart.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.material3.Text
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+
+@Composable
+fun ShoppingCartApp() {
+
+    val navController = rememberNavController()
+
+    NavHost(
+        navController = navController,
+        startDestination = "home"
+    ) {
+        composable(route = "home") {
+            Text("Shopping Cart Home")
+        }
+    }
+}
