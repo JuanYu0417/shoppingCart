@@ -5,6 +5,7 @@ import androidx.compose.material3.Text
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.shoppingcart.ui.screens.ShoppingCartScreen
 
 @Composable
 fun ShoppingCartApp() {
@@ -16,7 +17,7 @@ fun ShoppingCartApp() {
         startDestination = "home"
     ) {
         composable(route = "home") {
-            Text("Shopping Cart Home")
+            ShoppingCartScreen()
         }
     }
 }
