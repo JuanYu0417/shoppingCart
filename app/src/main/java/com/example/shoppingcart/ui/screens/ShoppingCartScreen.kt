@@ -14,13 +14,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.shoppingcart.ui.components.CalculateTotal
 import com.example.shoppingcart.ui.components.CoffeeItem
 import com.example.shoppingcart.ui.components.DeliverySelector
 import com.example.shoppingcart.ui.components.MilkItem
 
 @Composable
-fun ShoppingCartScreen() {
+fun ShoppingCartScreen(navController: NavController) {
     var coffeeCount by rememberSaveable {
         mutableIntStateOf(0)
     }
@@ -92,6 +93,14 @@ fun ShoppingCartScreen() {
         Text(
             text = "Total Price: %.2f €".format(totalPrice)
         )
+
+        Button(
+            onClick = {
+                navController.navigate("cart/$totalPrice")
+            }
+        ) {
+            Text("View shopping cart")
+        }
 
     }
 }
