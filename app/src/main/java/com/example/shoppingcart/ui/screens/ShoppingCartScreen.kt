@@ -21,20 +21,17 @@ import com.example.shoppingcart.ui.components.DeliverySelector
 import com.example.shoppingcart.ui.components.MilkItem
 
 @Composable
-fun ShoppingCartScreen(navController: NavController) {
-    var coffeeCount by rememberSaveable {
-        mutableIntStateOf(0)
-    }
-
-    var milkCount by rememberSaveable {
-        mutableIntStateOf(0)
-    }
+fun ShoppingCartScreen(
+    navController: NavController,
+    coffeeCount: Int,
+    milkCount: Int,
+    totalPrice: Double,
+    onTotalPriceChange: (Double) -> Unit,
+    onCoffeeCountChange: (Int) -> Unit,
+    onMilkCountChange: (Int) -> Unit,
+    ) {
 
     var deliveryPrice by rememberSaveable {
-        mutableDoubleStateOf(0.00)
-    }
-
-    var totalPrice by rememberSaveable {
         mutableDoubleStateOf(0.00)
     }
 
@@ -52,14 +49,10 @@ fun ShoppingCartScreen(navController: NavController) {
 
         CoffeeItem(
             coffeeCount = coffeeCount,
-            onCoffeeCountChange = { newCount ->
-                coffeeCount = newCount
-            } )
+            onCoffeeCountChange = onCoffeeCountChange)
         MilkItem(
             milkCount = milkCount,
-            onMilkCountChange = { newCount ->
-                milkCount = newCount
-            }
+            onMilkCountChange = onMilkCountChange
         )
         Text(
             text = "Subtotal: %.2f €".format(subtotal)
@@ -67,8 +60,8 @@ fun ShoppingCartScreen(navController: NavController) {
 
         Button(
             onClick = {
-                coffeeCount = 0
-                milkCount = 0
+                onCoffeeCountChange(0)
+                onMilkCountChange(0)
             }
         ) {
             Text("Clear Cart")
@@ -87,7 +80,7 @@ fun ShoppingCartScreen(navController: NavController) {
             subtotal = subtotal,
             deliveryPrice = deliveryPrice,
             onTotalCalculated = { total ->
-                totalPrice = total
+                onTotalPriceChange(total)
             }
         )
         Text(
@@ -96,7 +89,7 @@ fun ShoppingCartScreen(navController: NavController) {
 
         Button(
             onClick = {
-                navController.navigate("cart/$totalPrice")
+                navController.navigate("cart")
             }
         ) {
             Text("View shopping cart")

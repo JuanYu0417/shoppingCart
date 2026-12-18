@@ -9,9 +9,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.shoppingcart.ui.components.CoffeeItem
+import com.example.shoppingcart.ui.components.MilkItem
 
 @Composable
-fun CartScreen(navController: NavController,totalPrice: String?) {
+fun CartScreen(
+    navController: NavController,
+    coffeeCount: Int,
+    milkCount: Int,
+    onCoffeeCountChange: (Int) -> Unit,
+    onMilkCountChange: (Int) -> Unit
+) {
+    val coffeeSubtotal = coffeeCount * 5.00
+    val milkSubtotal = milkCount * 1.50
+
+    val totalItems = coffeeCount + milkCount
+    val productsSubtotal = coffeeSubtotal + milkSubtotal
 
     Column(
         modifier = Modifier
@@ -19,7 +32,18 @@ fun CartScreen(navController: NavController,totalPrice: String?) {
             .padding(16.dp)
     ) {
         Text("Shopping cart details")
-        Text("Received Total Price: $totalPrice €")
+
+        Text("Coffee Count: $coffeeCount")
+        Text("Coffee Subtotal: %.2f €".format(coffeeSubtotal))
+
+        Text("Milk Count: $milkCount")
+        Text("Milk Subtotal: %.2f €".format(milkSubtotal))
+
+        Text("Total Items: $totalItems")
+
+        Text("Products Subtotal: %.2f €".format(productsSubtotal))
+
+
         Button(
             onClick = {
                 navController.popBackStack()
