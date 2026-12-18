@@ -25,6 +25,8 @@ fun ShoppingCartScreen() {
         mutableIntStateOf(0)
     }
 
+    val subtotal = coffeeCount * 5.00 + milkCount * 1.50
+
 
     Column(
         modifier = Modifier
@@ -46,6 +48,10 @@ fun ShoppingCartScreen() {
             onMilkCountChange = { newCount ->
                 milkCount = newCount
             }
+        )
+
+        Text(
+            text = "Subtotal: %.2f €".format(subtotal)
         )
 
     }
